@@ -4,7 +4,7 @@ original repo: https://github.com/mcguirepr89/BirdNET-Pi
 installation guidelines: https://github.com/mcguirepr89/BirdNET-Pi/wiki
 
 # 2. Bulk uploading your observations
-Manual for Bulk Importing your BirdNet data to waarnemingen.be (or observations.org).
+Manual for Bulk Importing your BirdNet data to waarnemingen.be (or observation.org).
 Use this carefully!  Don't blindly bulk upload your date.  Check your observations and for uncommon or rare species, always check the audio files.  Especially in the lower and higher frequencies, errors (= false positives) might occur.  In case you're not confident, then don't upload.
 Be careful for single observations or rare species with only medium confidence level (everything < 95%).
 
@@ -24,10 +24,10 @@ Suggest you make a master xls file which you can re-use at a later stage.
 Formatting as per addendum.
 
 4)	Export your file as CSV
-5)	Import your files in observations.org:
+5)	Import your files in observation.org:
 for BE, this would be via this link: https://old.waarnemingen.be/import/ebird_import.php
-for other locations, this could be: https://old.observations.org/import/ebird_import.php
-change the first part of the url (observations.org) if needed
+for other locations, this could be: https://old.observation.org/import/ebird_import.php
+change the first part of the url (observation.org) if needed
 
 6)	When done, set your Excel settings back to the original settings:
 * Select File > Options > Advanced.
