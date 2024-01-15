@@ -27,7 +27,25 @@ We have one panel, one battery and one solar charger per Pi. The battery should 
 The solar charger has several USB outputs (make sure those have sufficient power, preferable 3A per port), and the Pi and 4G dongle are connected to those outputs.
 
 ## Website Access
-this was probably the most difficult and tricky part of the entire installation,
+this was probably the most difficult and tricky part of the entire installation: each of the remote devices had to be accessible publicly.
+Since 4G connection works with shared IPs, there was not possibility to "forward" the traffic to those IP addresses, so we had to set up a VPN connection as described below.
+
+![image](https://github.com/pddpauw/BirdPi/assets/148589775/a8d48a5a-6451-42c2-81c9-6b274138dc28)
+
+A DNS or fixed public IP is needed to allow public clients to connect.  In this set-up, it also helps for the remote Pi's to use this DNS to connect to the VPN server in my network.
+The right port forwarding needs to be done, so in this case specifically:
+- http connection (e.g. mydns:81 for Pi1 or mydns:82 for Pi2) are forwarded to the NAS.  This NAS is also responsible for the VPN connection, so we've set up a reverse proxy rule in the NAS to redirect the traffic from e.g. port 81 to port 80 of the VPN IP of respective Pi.
+- VPN connection to be forward to the NAS 
+
+The NAS is running OpenVPN, and the set up with the certificates went relatively smooth.  But the biggest challenge was to have fixed VPN IP's for each of the Pi's (in the standard config, the VPN IP's are randomly assigned).  OpenVPN would allow to list static clients at the server side, but this setting was not possible in the NAS.  So we had to rewrite the server configuration file of the NAS (which gets rewritten after each server restart...).
+In my case, the original file was located on 
+`/share/CACHEDEV1_DATA/.qpkg/QVPN/etc/init.d/vpn_openvpn.sh`
+
+In this file, I had to add:
+`client-config-dir /etc/openvpn/staticclients`
+`username-as-common-name`
+
+and then make a staticclients directory in /ect/openvpn, where I would make a file with the name of the username, and add the text: `ifconfig-push 10.8.0.11 255.255.255.0` (and thus another username and another IP for the other Pi's)
 
 # 3. Bulk uploading your observations
 Manual for Bulk Importing your BirdNet data to waarnemingen.be (or observation.org).
