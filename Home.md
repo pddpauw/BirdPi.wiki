@@ -15,16 +15,17 @@ each Pi has cheap DIY microphone with AOM capsule (couple of Euros) connected to
 
 ### 4G connection
 the Pi5 is connected over WiFi with a LTE 4G router (USB stick).  This is probably not to most energy efficient approach: best option would be to connect with the 4G dongle over USB, thus taking out the WiFi of the Pi and the WiFi of the 4G dongle.  Potential (energy) optimization possible here, but for now we -and as we had this piece of hardware around- we continued with this set-up.
-The dongle has SIM cards that work with multiple providers which should help in areas where there is limited connection (so if only one provider is available in that area, this one can used at least).
+The dongle has a SIM card that can work with multiple providers, which should help in areas where there is limited connection (so if only one provider is available in that area, this one can used at least).
 
 ### Power
 through testing, we found out that this installation requires approx 7W power.
-We will supply this with a solar panel and battery system.  The solar panel should be sufficient to charge the battery throughout the day and deliver some additional power for the Pi.  We managed to get some old 250Wp panels.
-We have one panel, one battery and one solar charger per Pi. The battery should have enough capacity to cover for at least 24hours, so in case of a 12V battery, you would need approx 20Ah.
+We are supplying this with a solar panel and battery system.  The solar panel should be sufficient to charge the battery throughout the day and deliver some additional power for the Pi.  We managed to get some old 250Wp panels which is more than enough to do the job (even when cloudy or rainy).
+We have one panel, one battery and one solar charger per Pi. The battery should have enough capacity to cover for at least 24hours, so in case of a 12V battery, you would need approx 20Ah.  During the day (=when there is sun, which is in our case for approx 8 hours/day) you need 7w *8h = 56Wh for the Pi, and 240Wh to be charge the battery in worst case.  So the solar panel should deliver approx 296Wh during 8 hours or 37w average, which is definitely doable, even when cloudy or rainy.
 
 ![image](https://github.com/pddpauw/BirdPi/assets/148589775/5fc632cb-c98b-4a76-aabd-a1deba6996b6)
 
 The solar charger has several USB outputs (make sure those have sufficient power, preferable 3A per port), and the Pi and 4G dongle are connected to those outputs.
+For the solar charger, check the max VoC (open circuit voltage) and max current to ensure compatibility with the solar panel.
 
 ## Website Access
 this was probably the most difficult and tricky part of the entire installation: each of the remote devices had to be accessible publicly.
