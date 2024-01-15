@@ -3,7 +3,33 @@ original repo: https://github.com/mcguirepr89/BirdNET-Pi
 
 installation guidelines: https://github.com/mcguirepr89/BirdNET-Pi/wiki
 
-# 2. Bulk uploading your observations
+# 2. Monitoring of multiple remote devices, connected over 4G
+this section describes the setup for a remote installation which we are testing as we speak
+
+## Hardware
+### Raspberry pi
+the raspberry pi as a Pi5 (4G RAM), in a standard case with fan
+
+### Microphone
+each Pi has cheap DIY microphone with AOM capsule (couple of Euros) connected to USB audio adapter (Adafruit, 7 Eur).  Comparison to high quality Rhode microphone is described [here](https://github.com/mcguirepr89/BirdNET-Pi/discussions/1092) 
+
+### 4G connection
+the Pi5 is connected over WiFi with a LTE 4G router (USB stick).  This is probably not to most energy efficient approach: best option would be to connect with the 4G dongle over USB, thus taking out the WiFi of the Pi and the WiFi of the 4G dongle.  Potential (energy) optimization possible here, but for now we -and as we had this piece of hardware around- we continued with this set-up.
+The dongle has SIM cards that work with multiple providers which should help in areas where there is limited connection (so if only one provider is available in that area, this one can used at least).
+
+### Power
+through testing, we found out that this installation requires approx 7W power.
+We will supply this with a solar panel and battery system.  The solar panel should be sufficient to charge the battery throughout the day and deliver some additional power for the Pi.  We managed to get some old 250Wp panels.
+We have one panel, one battery and one solar charger per Pi. The battery should have enough capacity to cover for at least 24hours, so in case of a 12V battery, you would need approx 20Ah.
+
+![image](https://github.com/pddpauw/BirdPi/assets/148589775/5fc632cb-c98b-4a76-aabd-a1deba6996b6)
+
+The solar charger has several USB outputs (make sure those have sufficient power, preferable 3A per port), and the Pi and 4G dongle are connected to those outputs.
+
+## Website Access
+this was probably the most difficult and tricky part of the entire installation,
+
+# 3. Bulk uploading your observations
 Manual for Bulk Importing your BirdNet data to waarnemingen.be (or observation.org).
 Use this carefully!  Don't blindly bulk upload your date.  Check your observations and for uncommon or rare species, always check the audio files.  Especially in the lower and higher frequencies, errors (= false positives) might occur.  In case you're not confident, then don't upload.
 Be careful for single observations or rare species with only medium confidence level (everything < 95%).
