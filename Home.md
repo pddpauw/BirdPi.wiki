@@ -13,6 +13,9 @@ the raspberry pi as a Pi5 (4G RAM), in a standard case with fan
 ### Microphone
 each Pi has cheap DIY microphone with AOM capsule (couple of Euros) connected to USB audio adapter (Adafruit, 7 Eur).  Comparison to high quality Rhode microphone is described [here](https://github.com/mcguirepr89/BirdNET-Pi/discussions/1092) 
 
+![microfoon](https://github.com/pddpauw/BirdPi/assets/148589775/67212c80-11ff-4596-8bc2-d9aeea4dd846)
+
+
 ### 4G connection
 the Pi5 is connected over WiFi with a LTE 4G router (USB stick).  This is probably not to most energy efficient approach: best option would be to connect with the 4G dongle over USB, thus taking out the WiFi of the Pi and the WiFi of the 4G dongle.  Potential (energy) optimization possible here, but for now we -and as we had this piece of hardware around- we continued with this set-up.
 The dongle has a SIM card that can work with multiple providers, which should help in areas where there is limited connection (so if only one provider is available in that area, this one can used at least).
@@ -23,6 +26,8 @@ We are supplying this with a solar panel and battery system.  The solar panel sh
 We have one panel, one battery and one solar charger per Pi. The battery should have enough capacity to cover for at least 24hours, so in case of a 12V battery, you would need approx 20Ah.  During the day (=when there is sun, which is in our case for approx 8 hours/day) you need 7w *8h = 56Wh for the Pi, and 240Wh to be charge the battery in worst case.  So the solar panel should deliver approx 296Wh during 8 hours or 37w average, which is definitely doable, even when cloudy or rainy.
 
 ![image](https://github.com/pddpauw/BirdPi/assets/148589775/5fc632cb-c98b-4a76-aabd-a1deba6996b6)
+![v![set up solar panel and microphone](full set up )(https://github.com/pddpauw/BirdPi/assets/148589775/4db97124-7ffa-424f-aee7-9908fc8f9efd)
+
 
 The solar charger has several USB outputs (make sure those have sufficient power, preferable 3A per port), and the Pi and 4G dongle are connected to those outputs.
 For the solar charger, check the max VoC (open circuit voltage) and max current to ensure compatibility with the solar panel.
