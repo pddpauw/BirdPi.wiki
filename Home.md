@@ -26,7 +26,8 @@ We are supplying this with a solar panel and battery system.  The solar panel sh
 We have one panel, one battery and one solar charger per Pi. The battery should have enough capacity to cover for at least 24hours, so in case of a 12V battery, you would need approx 20Ah.  During the day (=when there is sun, which is in our case for approx 8 hours/day) you need 7w *8h = 56Wh for the Pi, and 240Wh to be charge the battery in worst case.  So the solar panel should deliver approx 296Wh during 8 hours or 37w average, which is definitely doable, even when cloudy or rainy.
 
 ![image](https://github.com/pddpauw/BirdPi/assets/148589775/5fc632cb-c98b-4a76-aabd-a1deba6996b6)
-![v![set up solar panel and microphone](full set up )(https://github.com/pddpauw/BirdPi/assets/148589775/4db97124-7ffa-424f-aee7-9908fc8f9efd)
+![volledige opstelling](https://github.com/pddpauw/BirdPi/assets/148589775/8ffe26c4-304e-4550-a674-8b2ac8dd5d38)
+
 
 
 The solar charger has several USB outputs (make sure those have sufficient power, preferable 3A per port), and the Pi and 4G dongle are connected to those outputs.
